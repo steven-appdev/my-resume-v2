@@ -16,6 +16,7 @@
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
     "@neondatabase/serverless": "^1.0.2",
+    "@netlify/blobs": "^10.7.6",
     "@netlify/plugin-nextjs": "^5.12.1",
     "@prisma/adapter-neon": "^7.3.0",
     "@prisma/client": "^7.3.0",
