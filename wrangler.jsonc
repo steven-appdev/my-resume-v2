@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-resume-v2",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "minify": true,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  // Non-sensitive vars — set secrets via: pnpm wrangler secret put <NAME>
+  // Secrets needed: ADMIN_PASSWORD_HASH, ADMIN_USERNAME, AUTH_SECRET,
+  //                 DATABASE_URL, NEXTAUTH_URL
+  "vars": {
+    "NEXTAUTH_URL": "https://steven.the-clanker.com",
+  },
+}
