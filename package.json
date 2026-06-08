@@ -10,6 +10,7 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
+    "cf:types": "wrangler types --env-interface CloudflareEnv",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",

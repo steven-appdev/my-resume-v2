@@ -61,7 +61,11 @@ export default function AIDashboard() {
         },
       );
 
-      const result = await response.json();
+      const result = (await response.json()) as {
+        task_type: string;
+        data: Record<string, string>;
+        response?: string;
+      }[];
 
       if (result[0].data) {
         switch (result[0].task_type) {
@@ -81,13 +85,15 @@ export default function AIDashboard() {
               description: result[0].data.description,
               url: result[0].data.url,
               urlDisplayText: result[0].data.url_display_text,
-              tags: result[0].data.tags,
+              tags: (result[0].data.tags as unknown as string)
+                .split(",")
+                .map((t) => t.trim()),
             });
             break;
           case "create-skill":
             await createTechnicalMutation.mutateAsync({
               skill: result[0].data.name,
-              proficiency: result[0].data.proficiency,
+              proficiency: Number(result[0].data.proficiency),
               imgSrc: result[0].data.url,
             });
           default:
